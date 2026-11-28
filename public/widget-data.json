@@ -1,8 +1,8 @@
 {
   "schema_version": 4,
   "ok": true,
-  "partial": false,
-  "updated": "2026-11-28T21:04:06.082Z",
+  "partial": true,
+  "updated": "2026-11-28T21:38:21.124Z",
   "comparison_date": "2026-11-27",
   "usd_idr": {
     "price": 18343,
@@ -43,9 +43,9 @@
     "previous": 2514000,
     "change_pct": 0,
     "unit": "IDR/1g",
-    "source": "HargaEmas.com ANTAM listing",
-    "status": "live",
-    "live": true,
+    "source": "Last known good: HargaEmas.com ANTAM listing",
+    "status": "stale",
+    "live": false,
     "verified": true,
     "provider_count": 1
   },
@@ -95,10 +95,10 @@
       "message": "HTTP 403 https://www.logammulia.com/harga-emas-hari-ini"
     },
     {
-      "level": "info",
+      "level": "warning",
       "group": "ANTAM",
       "provider": "fetchAntamHargaEmasCom",
-      "message": "success"
+      "message": "Unable to parse ANTAM 1g price"
     }
   ]
 }
