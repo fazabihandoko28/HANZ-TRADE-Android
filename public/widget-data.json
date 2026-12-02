@@ -2,12 +2,12 @@
   "schema_version": 4,
   "ok": true,
   "partial": false,
-  "updated": "2026-12-02T11:00:57.040Z",
+  "updated": "2026-12-02T16:40:53.364Z",
   "comparison_date": "2026-12-01",
   "usd_idr": {
-    "price": 18356,
+    "price": 18371,
     "previous": 18356,
-    "change_pct": 0,
+    "change_pct": 0.08,
     "unit": "IDR",
     "source": "Frankfurter v2 (2026-12-02)",
     "status": "live",
@@ -16,9 +16,9 @@
     "provider_count": 1
   },
   "aed_idr": {
-    "price": 4998.23,
+    "price": 5002.31,
     "previous": 4998.23,
-    "change_pct": 0,
+    "change_pct": 0.08,
     "unit": "IDR",
     "source": "Frankfurter v2 derived (2026-12-02)",
     "status": "live",
@@ -54,6 +54,18 @@
   "diagnostics": [
     {
       "level": "info",
+      "group": "FX",
+      "provider": "fetchFxFrankfurter",
+      "message": "success"
+    },
+    {
+      "level": "info",
+      "group": "FX",
+      "provider": "fetchFxOpenErApi",
+      "message": "success"
+    },
+    {
+      "level": "info",
       "group": "UAE gold",
       "provider": "fetchUaeRetailGulfNews",
       "message": "success"
@@ -86,18 +98,6 @@
       "level": "info",
       "group": "ANTAM",
       "provider": "fetchAntamHargaEmasCom",
-      "message": "success"
-    },
-    {
-      "level": "info",
-      "group": "FX",
-      "provider": "fetchFxFrankfurter",
-      "message": "success"
-    },
-    {
-      "level": "info",
-      "group": "FX",
-      "provider": "fetchFxOpenErApi",
       "message": "success"
     }
   ]
