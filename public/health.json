@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "overall": "OK",
-  "generated_at": "2026-12-01T20:46:43.346Z",
+  "generated_at": "2026-12-02T11:00:57.040Z",
   "market_data": {
     "usd_idr": {
       "status": "live",
-      "source": "Frankfurter v2 (2026-12-01)",
+      "source": "Frankfurter v2 (2026-12-02)",
       "price_available": true
     },
     "aed_idr": {
       "status": "live",
-      "source": "Frankfurter v2 derived (2026-12-01)",
+      "source": "Frankfurter v2 derived (2026-12-02)",
       "price_available": true
     },
     "uae_gold_24k": {
@@ -30,18 +30,6 @@
     "source": "public/bei-candidates.json"
   },
   "diagnostics": [
-    {
-      "level": "info",
-      "group": "FX",
-      "provider": "fetchFxFrankfurter",
-      "message": "success"
-    },
-    {
-      "level": "info",
-      "group": "FX",
-      "provider": "fetchFxOpenErApi",
-      "message": "success"
-    },
     {
       "level": "info",
       "group": "UAE gold",
@@ -76,6 +64,18 @@
       "level": "info",
       "group": "ANTAM",
       "provider": "fetchAntamHargaEmasCom",
+      "message": "success"
+    },
+    {
+      "level": "info",
+      "group": "FX",
+      "provider": "fetchFxFrankfurter",
+      "message": "success"
+    },
+    {
+      "level": "info",
+      "group": "FX",
+      "provider": "fetchFxOpenErApi",
       "message": "success"
     }
   ]
