@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "HANZ-TRADE"
-include(":app")
+include(":app", ":metals")
