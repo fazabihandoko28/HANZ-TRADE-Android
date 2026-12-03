@@ -45,15 +45,44 @@ public class CurrencyWidgetProvider extends AppWidgetProvider {
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] appWidgetIds) {
         if (appWidgetIds.length == 0) return;
+
+        // Render cached values immediately so Android never leaves the XML placeholder
+        // on the home screen while network calls are running.
+        RemoteViews loading = baseViews(context);
+        applyCached(context, loading);
+        loading.setTextViewText(R.id.widgetStatus, "Refreshing market data…");
+        loading.setTextViewText(R.id.widgetLastCheck, "Using saved prices until update completes");
+        manager.updateAppWidget(appWidgetIds, loading);
+
         PendingResult pending = goAsync();
-        EXECUTOR.execute(() -> {
+        try {
+            EXECUTOR.execute(() -> {
+                try {
+                    RemoteViews views;
+                    try {
+                        views = fetchViews(context);
+                    } catch (RuntimeException failure) {
+                        // Keep the widget usable even if rendering or parsing fails.
+                        views = baseViews(context);
+                        applyCached(context, views);
+                        views.setTextViewText(R.id.widgetStatus, "Refresh failed");
+                        views.setTextViewText(R.id.widgetLastCheck,
+                                "Saved prices shown · Tap ↻ to retry");
+                    }
+                    manager.updateAppWidget(appWidgetIds, views);
+                } finally {
+                    if (pending != null) pending.finish();
+                }
+            });
+        } catch (RuntimeException rejected) {
             try {
-                RemoteViews views = fetchViews(context);
-                manager.updateAppWidget(appWidgetIds, views);
+                loading.setTextViewText(R.id.widgetStatus, "Refresh could not start");
+                loading.setTextViewText(R.id.widgetLastCheck, "Tap ↻ to retry");
+                manager.updateAppWidget(appWidgetIds, loading);
             } finally {
                 if (pending != null) pending.finish();
             }
-        });
+        }
     }
 
     @Override
