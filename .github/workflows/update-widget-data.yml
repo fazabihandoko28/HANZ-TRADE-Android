@@ -7,8 +7,7 @@ on:
       - '.github/workflows/update-widget-data.yml'
       - 'scripts/update-widget-data.mjs'
   schedule:
-    - cron: '7,37 * * * *'
-    - cron: '22,52 * * * *'
+    - cron: '*/15 * * * *'
 permissions:
   contents: write
 concurrency:
