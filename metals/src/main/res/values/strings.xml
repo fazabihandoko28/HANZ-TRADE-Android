@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">HANZ Gold &amp; Silver AED</string>
     <string name="widget_description">Gold and silver spot prices in AED per gram.</string>
+    <string name="launcher_help">To add the home-screen widget: touch and hold an empty area on your home screen, tap Widgets, then choose HANZ Gold &amp; Silver AED.</string>
 </resources>
