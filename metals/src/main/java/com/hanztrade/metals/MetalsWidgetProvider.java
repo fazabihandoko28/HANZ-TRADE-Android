@@ -164,11 +164,18 @@ public class MetalsWidgetProvider extends AppWidgetProvider {
         samples.removeIf(sample -> sample.time < cutoff);
         while (samples.size() > MAX_SAMPLES) samples.remove(0);
 
-        JSONArray array = new JSONArray();
-        for (Sample sample : samples) {
-            array.put(new JSONArray().put(sample.time).put(sample.price));
+        try {
+            JSONArray array = new JSONArray();
+            for (Sample sample : samples) {
+                JSONArray pair = new JSONArray();
+                pair.put(sample.time);
+                pair.put(sample.price);
+                array.put(pair);
+            }
+            cache.edit().putString(key + "_trend", array.toString()).apply();
+        } catch (org.json.JSONException ignored) {
+            // Keep the displayed quote even if local history cannot be serialized.
         }
-        cache.edit().putString(key + "_trend", array.toString()).apply();
 
         if (previous <= 0) return new Trend(0, false);
         return new Trend((currentPrice - previous) / previous * 100.0, true);
