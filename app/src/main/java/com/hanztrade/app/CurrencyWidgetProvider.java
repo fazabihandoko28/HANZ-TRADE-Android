@@ -7,6 +7,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
+import android.net.Uri;
 import android.view.View;
 import android.widget.RemoteViews;
 
@@ -49,6 +50,8 @@ public class CurrencyWidgetProvider extends AppWidgetProvider {
     private static final Pattern NEWS_CATALYST = Pattern.compile(
             "\\b(liquidat\\w*|quantum|cryptograph\\w*|etf|outflows?|inflows?|fed|fomc|"
                     + "inflation|interest rates?|payrolls?|hack\\w*|regulat\\w*|sec|tariffs?)\\b");
+
+    private record BtcNews(String text, Uri source) {}
 
     private static final int GREEN = Color.rgb(45, 196, 125);
     private static final int RED = Color.rgb(255, 92, 106);
@@ -126,7 +129,7 @@ public class CurrencyWidgetProvider extends AppWidgetProvider {
                 "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true"));
         Future<JSONObject> historyRequest = FETCH_EXECUTOR.submit(() -> getJson(
                 "https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=90"));
-        Future<String> newsRequest = FETCH_EXECUTOR.submit(CurrencyWidgetProvider::fetchBtcNews);
+        Future<BtcNews> newsRequest = FETCH_EXECUTOR.submit(CurrencyWidgetProvider::fetchBtcNews);
         long fetchDeadline = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(FETCH_TIMEOUT_MS);
 
         try {
@@ -202,9 +205,15 @@ public class CurrencyWidgetProvider extends AppWidgetProvider {
             forecastStatus = "UNAVAILABLE";
         }
 
-        String news = awaitResult(newsRequest, fetchDeadline);
-        views.setTextViewText(R.id.btcForecast, forecast + "\nBTC News Impact · "
-                + (news == null ? "feed unavailable" : news));
+        BtcNews news = awaitResult(newsRequest, fetchDeadline);
+        views.setTextViewText(R.id.btcForecast, forecast + "\nDampak Berita BTC · "
+                + (news == null ? "Sumber berita tidak tersedia" : news.text()));
+        if (news != null && news.source() != null) {
+            Intent article = new Intent(Intent.ACTION_VIEW, news.source());
+            article.addCategory(Intent.CATEGORY_BROWSABLE);
+            views.setOnClickPendingIntent(R.id.btcForecast, PendingIntent.getActivity(context, 2,
+                    article, PendingIntent.FLAG_IMMUTABLE));
+        }
 
         String marketLine = marketDate.isEmpty() ? "Market —" :
                 "Data " + DATA_TIME.format(Instant.parse(marketDate));
@@ -229,7 +238,7 @@ public class CurrencyWidgetProvider extends AppWidgetProvider {
         }
     }
 
-    private static String fetchBtcNews() throws Exception {
+    private static BtcNews fetchBtcNews() throws Exception {
         HttpURLConnection conn = (HttpURLConnection) new URL(NEWS_FEED).openConnection();
         try {
             conn.setConnectTimeout(3000);
@@ -248,10 +257,12 @@ public class CurrencyWidgetProvider extends AppWidgetProvider {
         }
     }
 
-    private static String readBtcNews(XmlPullParser parser, Instant now) throws Exception {
+    private static BtcNews readBtcNews(XmlPullParser parser, Instant now) throws Exception {
         Instant newestItem = Instant.MIN;
         Instant newestCatalyst = Instant.MIN;
-        String headline = "";
+        String topic = "";
+        Uri source = null;
+        String link = "";
         String title = "";
         String published = "";
         int itemDepth = -1;
@@ -262,8 +273,10 @@ public class CurrencyWidgetProvider extends AppWidgetProvider {
                     itemDepth = parser.getDepth();
                     title = "";
                     published = "";
+                    link = "";
                 } else if (itemDepth >= 0 && parser.getDepth() == itemDepth + 1) {
                     if ("title".equals(tag)) title = parser.nextText();
+                    if ("link".equals(tag)) link = parser.nextText();
                     if ("pubDate".equals(tag)) published = parser.nextText();
                 }
             } else if (event == XmlPullParser.END_TAG && "item".equals(tag)
@@ -280,16 +293,33 @@ public class CurrencyWidgetProvider extends AppWidgetProvider {
                 String normalized = title.toLowerCase(Locale.ROOT);
                 if (time.isAfter(newestCatalyst) && BTC_TOPIC.matcher(normalized).find()
                         && NEWS_CATALYST.matcher(normalized).find()) {
+                    Uri article = Uri.parse(link.trim());
+                    if (!"https".equalsIgnoreCase(article.getScheme())
+                            || !("www.coindesk.com".equalsIgnoreCase(article.getHost())
+                            || "coindesk.com".equalsIgnoreCase(article.getHost()))
+                            || article.getUserInfo() != null) continue;
                     newestCatalyst = time;
-                    headline = title.replaceAll("\\s+", " ").trim();
+                    source = article;
+                    topic = newsTopic(normalized);
                 }
             }
         }
-        if (newestItem.equals(Instant.MIN)) return "no fresh CoinDesk data";
-        if (headline.isEmpty()) return "no recent catalyst in CoinDesk";
-        int length = headline.codePointCount(0, headline.length());
-        if (length > 72) headline = headline.substring(0, headline.offsetByCodePoints(0, 69)) + "…";
-        return "Volatility risk · CoinDesk " + DATA_TIME.format(newestCatalyst) + "\n" + headline;
+        if (newestItem.equals(Instant.MIN)) return new BtcNews("Belum ada berita terbaru dari CoinDesk", null);
+        if (source == null) return new BtcNews("Belum ada pemicu BTC terbaru dari CoinDesk", null);
+        return new BtcNews("Harga bisa bergejolak · " + topic + "\n"
+                + "CoinDesk " + DATA_TIME.format(newestCatalyst) + " · Ketuk untuk baca", source);
+    }
+
+    private static String newsTopic(String title) {
+        if (title.contains("quantum") || title.contains("cryptograph")) return "Keamanan kriptografi";
+        if (title.contains("liquidat")) return "Likuidasi posisi";
+        if (title.contains("etf")) return "Perkembangan ETF";
+        if (title.contains("outflow") || title.contains("inflow")) return "Arus dana";
+        if (title.matches(".*\\b(fed|fomc|inflation|payrolls?|interest rates?|tariffs?)\\b.*")) {
+            return "Ekonomi dan kebijakan AS";
+        }
+        if (title.contains("hack")) return "Insiden keamanan";
+        return "Regulasi";
     }
 
     private static JSONObject getJson(String endpoint) throws Exception {
