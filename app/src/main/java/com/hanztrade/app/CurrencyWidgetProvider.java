@@ -433,6 +433,7 @@ public class CurrencyWidgetProvider extends AppWidgetProvider {
         PendingIntent openPi = PendingIntent.getActivity(context, 0, open,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         views.setOnClickPendingIntent(R.id.widgetRoot, openPi);
+        views.setOnClickPendingIntent(R.id.btcForecast, null);
 
         Intent refresh = new Intent(context, CurrencyWidgetProvider.class);
         refresh.setAction(ACTION_REFRESH);
