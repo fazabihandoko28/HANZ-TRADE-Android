@@ -13,6 +13,8 @@ import android.widget.RemoteViews;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import org.xmlpull.v1.XmlPullParser;
+
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
@@ -21,6 +23,9 @@ import java.text.DecimalFormat;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeParseException;
+import java.util.regex.Pattern;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
@@ -36,8 +41,15 @@ public class CurrencyWidgetProvider extends AppWidgetProvider {
             DateTimeFormatter.ofPattern("dd MMM HH:mm", Locale.ENGLISH).withZone(ZoneId.systemDefault());
     private static final String PREFS = "hanz_widget_cache";
     private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor();
-    private static final ExecutorService FETCH_EXECUTOR = Executors.newFixedThreadPool(4);
+    private static final ExecutorService FETCH_EXECUTOR = Executors.newFixedThreadPool(5);
     private static final long FETCH_TIMEOUT_MS = 7600;
+    private static final String NEWS_FEED = "https://www.coindesk.com/arc/outboundfeeds/rss/";
+    private static final long NEWS_MAX_AGE_SECONDS = 24 * 60 * 60;
+    private static final Pattern BTC_TOPIC = Pattern.compile("\\b(bitcoin|btc)\\b");
+    private static final Pattern NEWS_CATALYST = Pattern.compile(
+            "\\b(liquidat\\w*|quantum|cryptograph\\w*|etf|outflows?|inflows?|fed|fomc|"
+                    + "inflation|interest rates?|payrolls?|hack\\w*|regulat\\w*|sec|tariffs?)\\b");
+
     private static final int GREEN = Color.rgb(45, 196, 125);
     private static final int RED = Color.rgb(255, 92, 106);
     private static final int NEUTRAL = Color.rgb(145, 160, 182);
@@ -114,10 +126,11 @@ public class CurrencyWidgetProvider extends AppWidgetProvider {
                 "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true"));
         Future<JSONObject> historyRequest = FETCH_EXECUTOR.submit(() -> getJson(
                 "https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=90"));
+        Future<String> newsRequest = FETCH_EXECUTOR.submit(CurrencyWidgetProvider::fetchBtcNews);
         long fetchDeadline = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(FETCH_TIMEOUT_MS);
 
         try {
-            JSONObject root = awaitJson(marketRequest, fetchDeadline);
+            JSONObject root = awaitResult(marketRequest, fetchDeadline);
             if (root == null || !root.getBoolean("ok")) throw new IllegalStateException("Market feed unavailable");
             Instant snapshot = Instant.parse(root.getString("updated"));
             if (!marketDate.isEmpty() && snapshot.isBefore(Instant.parse(marketDate))) {
@@ -143,7 +156,7 @@ public class CurrencyWidgetProvider extends AppWidgetProvider {
         }
 
         try {
-            JSONObject index = awaitJson(ihsgRequest, fetchDeadline);
+            JSONObject index = awaitResult(ihsgRequest, fetchDeadline);
             if (index == null) throw new IllegalStateException("IHSG feed unavailable");
             LocalDate date = LocalDate.parse(index.getString("market_date"));
             double close = index.getDouble("close");
@@ -163,7 +176,7 @@ public class CurrencyWidgetProvider extends AppWidgetProvider {
 
         JSONObject btc = null;
         try {
-            JSONObject root = awaitJson(btcRequest, fetchDeadline);
+            JSONObject root = awaitResult(btcRequest, fetchDeadline);
             if (root == null) throw new IllegalStateException("BTC feed unavailable");
             btc = root.getJSONObject("bitcoin");
             double price = btc.getDouble("usd");
@@ -178,16 +191,20 @@ public class CurrencyWidgetProvider extends AppWidgetProvider {
             btcStatus = "CACHED";
         }
 
+        String forecast;
         try {
-            JSONObject history = awaitJson(historyRequest, fetchDeadline);
+            JSONObject history = awaitResult(historyRequest, fetchDeadline);
             if (history == null || btc == null) throw new IllegalStateException("BTC forecast feed unavailable");
-            String forecast = btcForecast(history.getJSONArray("prices"), btc.getDouble("usd"));
-            views.setTextViewText(R.id.btcForecast, forecast);
+            forecast = btcForecast(history.getJSONArray("prices"), btc.getDouble("usd"));
             forecastStatus = "OK";
         } catch (Exception ignored) {
-            views.setTextViewText(R.id.btcForecast, "BTC estimate unavailable");
+            forecast = "BTC estimate unavailable";
             forecastStatus = "UNAVAILABLE";
         }
+
+        String news = awaitResult(newsRequest, fetchDeadline);
+        views.setTextViewText(R.id.btcForecast, forecast + "\nBTC News Impact · "
+                + (news == null ? "feed unavailable" : news));
 
         String marketLine = marketDate.isEmpty() ? "Market —" :
                 "Data " + DATA_TIME.format(Instant.parse(marketDate));
@@ -200,8 +217,9 @@ public class CurrencyWidgetProvider extends AppWidgetProvider {
         return views;
     }
 
-    private static JSONObject awaitJson(Future<JSONObject> request, long deadline) {
+    private static <T> T awaitResult(Future<T> request, long deadline) {
         try {
+            if (request.isDone()) return request.get();
             long remaining = deadline - System.nanoTime();
             if (remaining <= 0) throw new java.util.concurrent.TimeoutException();
             return request.get(remaining, TimeUnit.NANOSECONDS);
@@ -209,6 +227,69 @@ public class CurrencyWidgetProvider extends AppWidgetProvider {
             request.cancel(true);
             return null;
         }
+    }
+
+    private static String fetchBtcNews() throws Exception {
+        HttpURLConnection conn = (HttpURLConnection) new URL(NEWS_FEED).openConnection();
+        try {
+            conn.setConnectTimeout(3000);
+            conn.setReadTimeout(4000);
+            conn.setRequestProperty("Accept", "application/rss+xml, application/xml");
+            conn.setRequestProperty("User-Agent", "HANZ-Trade-Android");
+            if (conn.getResponseCode() != 200) return null;
+
+            try (var stream = conn.getInputStream()) {
+                XmlPullParser parser = android.util.Xml.newPullParser();
+                parser.setInput(stream, null);
+                return readBtcNews(parser, Instant.now());
+            }
+        } finally {
+            conn.disconnect();
+        }
+    }
+
+    private static String readBtcNews(XmlPullParser parser, Instant now) throws Exception {
+        Instant newestItem = Instant.MIN;
+        Instant newestCatalyst = Instant.MIN;
+        String headline = "";
+        String title = "";
+        String published = "";
+        int itemDepth = -1;
+        for (int event = parser.next(); event != XmlPullParser.END_DOCUMENT; event = parser.next()) {
+            String tag = parser.getName();
+            if (event == XmlPullParser.START_TAG) {
+                if ("item".equals(tag)) {
+                    itemDepth = parser.getDepth();
+                    title = "";
+                    published = "";
+                } else if (itemDepth >= 0 && parser.getDepth() == itemDepth + 1) {
+                    if ("title".equals(tag)) title = parser.nextText();
+                    if ("pubDate".equals(tag)) published = parser.nextText();
+                }
+            } else if (event == XmlPullParser.END_TAG && "item".equals(tag)
+                    && parser.getDepth() == itemDepth) {
+                itemDepth = -1;
+                Instant time;
+                try {
+                    time = ZonedDateTime.parse(published, DateTimeFormatter.RFC_1123_DATE_TIME).toInstant();
+                } catch (DateTimeParseException invalidDate) {
+                    continue;
+                }
+                if (time.isAfter(now) || time.isBefore(now.minusSeconds(NEWS_MAX_AGE_SECONDS))) continue;
+                if (time.isAfter(newestItem)) newestItem = time;
+                String normalized = title.toLowerCase(Locale.ROOT);
+                if (time.isAfter(newestCatalyst) && BTC_TOPIC.matcher(normalized).find()
+                        && NEWS_CATALYST.matcher(normalized).find()) {
+                    newestCatalyst = time;
+                    headline = title.replaceAll("\\s+", " ").trim();
+                }
+            }
+        }
+        if (newestItem.equals(Instant.MIN)) return "no fresh CoinDesk data";
+        if (headline.isEmpty()) return "no recent catalyst in CoinDesk";
+        int length = headline.codePointCount(0, headline.length());
+        if (length > 72) headline = headline.substring(0, headline.offsetByCodePoints(0, 69)) + "…";
+        return "Volatility risk · CoinDesk " + DATA_TIME.format(newestCatalyst) + "\n" + headline;
     }
 
     private static JSONObject getJson(String endpoint) throws Exception {
@@ -259,7 +340,7 @@ public class CurrencyWidgetProvider extends AppWidgetProvider {
             throw new IllegalStateException("Stale BTC history");
         }
 
-        StringBuilder out = new StringBuilder("BTC estimate (experimental)");
+        StringBuilder out = new StringBuilder("BTC historical estimate");
         int[] horizonsHours = {24, 168, 720};
         String[] labels = {"24h", "7d", "30d"};
         for (int h = 0; h < horizonsHours.length; h++) {
@@ -275,7 +356,7 @@ public class CurrencyWidgetProvider extends AppWidgetProvider {
             if (!Double.isFinite(estimate) || estimate <= 0) {
                 throw new IllegalStateException("Invalid BTC estimate");
             }
-            out.append("\\n").append(labels[h]).append(": $").append(format(estimate, 0));
+            out.append(" · ").append(labels[h]).append(": $").append(format(estimate, 0));
         }
         return out.toString();
     }
