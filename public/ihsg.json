@@ -2,12 +2,12 @@
   "symbol": "^JKSE",
   "name": "IHSG",
   "status": "last_close",
-  "market_date": "2026-12-04",
-  "close": 5410.69,
-  "previous_close": 5413.14,
-  "change": -2.45,
-  "change_pct": -0.05,
+  "market_date": "2026-12-07",
+  "close": 5358,
+  "previous_close": 5410.69,
+  "change": -52.69,
+  "change_pct": -0.97,
   "source": "Yahoo Finance chart API",
-  "updated_at": "2026-12-04T13:45:30.307Z",
+  "updated_at": "2026-12-07T11:10:16.822Z",
   "stale": false
 }
