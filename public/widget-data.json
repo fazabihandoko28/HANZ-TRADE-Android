@@ -2,12 +2,12 @@
   "schema_version": 4,
   "ok": true,
   "partial": false,
-  "updated": "2026-12-09T06:09:55.426Z",
+  "updated": "2026-12-09T20:52:39.766Z",
   "comparison_date": "2026-12-08",
   "usd_idr": {
-    "price": 18377,
+    "price": 18373,
     "previous": 18379,
-    "change_pct": -0.01,
+    "change_pct": -0.03,
     "unit": "IDR",
     "source": "Frankfurter v2 (2026-12-09)",
     "status": "live",
@@ -16,9 +16,9 @@
     "provider_count": 1
   },
   "aed_idr": {
-    "price": 5003.95,
+    "price": 5002.86,
     "previous": 5004.49,
-    "change_pct": -0.01,
+    "change_pct": -0.03,
     "unit": "IDR",
     "source": "Frankfurter v2 derived (2026-12-09)",
     "status": "live",
@@ -27,9 +27,9 @@
     "provider_count": 1
   },
   "uae_gold_24k": {
-    "price": 455.75,
-    "previous": 454,
-    "change_pct": 0.39,
+    "price": 459.25,
+    "previous": 455.5,
+    "change_pct": 0.82,
     "unit": "AED/g",
     "source": "Gulf News / Dubai Gold & Jewellery Group retail",
     "status": "live",
