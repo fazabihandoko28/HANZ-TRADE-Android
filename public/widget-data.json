@@ -2,34 +2,34 @@
   "schema_version": 4,
   "ok": true,
   "partial": false,
-  "updated": "2026-12-10T09:11:25.233Z",
-  "comparison_date": "2026-12-09",
+  "updated": "2026-12-11T02:38:03.537Z",
+  "comparison_date": "2026-12-10",
   "usd_idr": {
-    "price": 18374,
-    "previous": 18373,
-    "change_pct": 0.01,
+    "price": 18365,
+    "previous": 18374,
+    "change_pct": -0.05,
     "unit": "IDR",
-    "source": "Frankfurter v2 (2026-12-10)",
+    "source": "Frankfurter v2 (2026-12-11)",
     "status": "live",
     "live": true,
     "verified": true,
     "provider_count": 1
   },
   "aed_idr": {
-    "price": 5003.13,
-    "previous": 5002.86,
-    "change_pct": 0.01,
+    "price": 5000.68,
+    "previous": 5003.13,
+    "change_pct": -0.05,
     "unit": "IDR",
-    "source": "Frankfurter v2 derived (2026-12-10)",
+    "source": "Frankfurter v2 derived (2026-12-11)",
     "status": "live",
     "live": true,
     "verified": true,
     "provider_count": 1
   },
   "uae_gold_24k": {
-    "price": 457.5,
-    "previous": 454,
-    "change_pct": 0.77,
+    "price": 441.75,
+    "previous": 445.5,
+    "change_pct": -0.84,
     "unit": "AED/g",
     "source": "Gulf News / Dubai Gold & Jewellery Group retail",
     "status": "live",
@@ -39,9 +39,9 @@
     "quote_type": "retail"
   },
   "antam_gold_1g": {
-    "price": 2530000,
-    "previous": 2510000,
-    "change_pct": 0.8,
+    "price": 2485000,
+    "previous": 2530000,
+    "change_pct": -1.78,
     "unit": "IDR/1g",
     "source": "HargaEmas.com ANTAM listing",
     "status": "live",
@@ -71,16 +71,16 @@
       "message": "success"
     },
     {
-      "level": "warning",
+      "level": "info",
       "group": "UAE gold",
       "provider": "fetchUaeSpotGoldApi",
-      "message": "HTTP 404 https://api.gold-api.com/price/XAU"
+      "message": "success"
     },
     {
-      "level": "warning",
+      "level": "info",
       "group": "UAE gold",
       "provider": "fetchUaeSpotHargaEmas",
-      "message": "Unable to parse world gold USD/oz"
+      "message": "success"
     },
     {
       "level": "warning",
