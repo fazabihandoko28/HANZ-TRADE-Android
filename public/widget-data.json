@@ -2,12 +2,12 @@
   "schema_version": 4,
   "ok": true,
   "partial": false,
-  "updated": "2026-12-17T14:19:28.430Z",
+  "updated": "2026-12-17T19:11:08.096Z",
   "comparison_date": "2026-12-16",
   "usd_idr": {
-    "price": 18412,
+    "price": 18429,
     "previous": 18406,
-    "change_pct": 0.03,
+    "change_pct": 0.12,
     "unit": "IDR",
     "source": "Frankfurter v2 (2026-12-17)",
     "status": "live",
@@ -16,9 +16,9 @@
     "provider_count": 1
   },
   "aed_idr": {
-    "price": 5013.48,
+    "price": 5018.11,
     "previous": 5011.84,
-    "change_pct": 0.03,
+    "change_pct": 0.13,
     "unit": "IDR",
     "source": "Frankfurter v2 derived (2026-12-17)",
     "status": "live",
@@ -65,24 +65,6 @@
       "message": "success"
     },
     {
-      "level": "warning",
-      "group": "ANTAM",
-      "provider": "fetchAntamOpenSourceApi",
-      "message": "Invalid Logam Mulia API response"
-    },
-    {
-      "level": "warning",
-      "group": "ANTAM",
-      "provider": "fetchAntamOfficial",
-      "message": "HTTP 403 https://www.logammulia.com/harga-emas-hari-ini"
-    },
-    {
-      "level": "info",
-      "group": "ANTAM",
-      "provider": "fetchAntamHargaEmasCom",
-      "message": "success"
-    },
-    {
       "level": "info",
       "group": "UAE gold",
       "provider": "fetchUaeRetailGulfNews",
@@ -98,6 +80,24 @@
       "level": "info",
       "group": "UAE gold",
       "provider": "fetchUaeSpotHargaEmas",
+      "message": "success"
+    },
+    {
+      "level": "warning",
+      "group": "ANTAM",
+      "provider": "fetchAntamOpenSourceApi",
+      "message": "Invalid Logam Mulia API response"
+    },
+    {
+      "level": "warning",
+      "group": "ANTAM",
+      "provider": "fetchAntamOfficial",
+      "message": "HTTP 403 https://www.logammulia.com/harga-emas-hari-ini"
+    },
+    {
+      "level": "info",
+      "group": "ANTAM",
+      "provider": "fetchAntamHargaEmasCom",
       "message": "success"
     }
   ]
