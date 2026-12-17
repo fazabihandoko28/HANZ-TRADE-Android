@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "overall": "OK",
-  "generated_at": "2026-12-17T07:00:19.816Z",
+  "generated_at": "2026-12-17T14:19:28.430Z",
   "market_data": {
     "usd_idr": {
       "status": "live",
@@ -32,20 +32,14 @@
   "diagnostics": [
     {
       "level": "info",
-      "group": "UAE gold",
-      "provider": "fetchUaeRetailGulfNews",
+      "group": "FX",
+      "provider": "fetchFxFrankfurter",
       "message": "success"
     },
     {
       "level": "info",
-      "group": "UAE gold",
-      "provider": "fetchUaeSpotGoldApi",
-      "message": "success"
-    },
-    {
-      "level": "info",
-      "group": "UAE gold",
-      "provider": "fetchUaeSpotHargaEmas",
+      "group": "FX",
+      "provider": "fetchFxOpenErApi",
       "message": "success"
     },
     {
@@ -68,14 +62,20 @@
     },
     {
       "level": "info",
-      "group": "FX",
-      "provider": "fetchFxFrankfurter",
+      "group": "UAE gold",
+      "provider": "fetchUaeRetailGulfNews",
       "message": "success"
     },
     {
       "level": "info",
-      "group": "FX",
-      "provider": "fetchFxOpenErApi",
+      "group": "UAE gold",
+      "provider": "fetchUaeSpotGoldApi",
+      "message": "success"
+    },
+    {
+      "level": "info",
+      "group": "UAE gold",
+      "provider": "fetchUaeSpotHargaEmas",
       "message": "success"
     }
   ]

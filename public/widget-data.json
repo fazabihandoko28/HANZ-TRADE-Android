@@ -2,12 +2,12 @@
   "schema_version": 4,
   "ok": true,
   "partial": false,
-  "updated": "2026-12-17T07:00:19.816Z",
+  "updated": "2026-12-17T14:19:28.430Z",
   "comparison_date": "2026-12-16",
   "usd_idr": {
-    "price": 18406,
+    "price": 18412,
     "previous": 18406,
-    "change_pct": 0,
+    "change_pct": 0.03,
     "unit": "IDR",
     "source": "Frankfurter v2 (2026-12-17)",
     "status": "live",
@@ -16,9 +16,9 @@
     "provider_count": 1
   },
   "aed_idr": {
-    "price": 5011.84,
+    "price": 5013.48,
     "previous": 5011.84,
-    "change_pct": 0,
+    "change_pct": 0.03,
     "unit": "IDR",
     "source": "Frankfurter v2 derived (2026-12-17)",
     "status": "live",
@@ -28,8 +28,8 @@
   },
   "uae_gold_24k": {
     "price": 443,
-    "previous": 439,
-    "change_pct": 0.91,
+    "previous": 443.75,
+    "change_pct": -0.17,
     "unit": "AED/g",
     "source": "Gulf News / Dubai Gold & Jewellery Group retail",
     "status": "live",
@@ -54,20 +54,14 @@
   "diagnostics": [
     {
       "level": "info",
-      "group": "UAE gold",
-      "provider": "fetchUaeRetailGulfNews",
+      "group": "FX",
+      "provider": "fetchFxFrankfurter",
       "message": "success"
     },
     {
       "level": "info",
-      "group": "UAE gold",
-      "provider": "fetchUaeSpotGoldApi",
-      "message": "success"
-    },
-    {
-      "level": "info",
-      "group": "UAE gold",
-      "provider": "fetchUaeSpotHargaEmas",
+      "group": "FX",
+      "provider": "fetchFxOpenErApi",
       "message": "success"
     },
     {
@@ -90,14 +84,20 @@
     },
     {
       "level": "info",
-      "group": "FX",
-      "provider": "fetchFxFrankfurter",
+      "group": "UAE gold",
+      "provider": "fetchUaeRetailGulfNews",
       "message": "success"
     },
     {
       "level": "info",
-      "group": "FX",
-      "provider": "fetchFxOpenErApi",
+      "group": "UAE gold",
+      "provider": "fetchUaeSpotGoldApi",
+      "message": "success"
+    },
+    {
+      "level": "info",
+      "group": "UAE gold",
+      "provider": "fetchUaeSpotHargaEmas",
       "message": "success"
     }
   ]
