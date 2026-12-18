@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "overall": "OK",
-  "generated_at": "2026-12-17T22:48:14.157Z",
+  "generated_at": "2026-12-18T01:54:52.293Z",
   "market_data": {
     "usd_idr": {
       "status": "live",
-      "source": "Frankfurter v2 (2026-12-17)",
+      "source": "Frankfurter v2 (2026-12-18)",
       "price_available": true
     },
     "aed_idr": {
       "status": "live",
-      "source": "Frankfurter v2 derived (2026-12-17)",
+      "source": "Frankfurter v2 derived (2026-12-18)",
       "price_available": true
     },
     "uae_gold_24k": {
