@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "overall": "DEGRADED",
-  "generated_at": "2026-12-18T22:46:03.853Z",
+  "overall": "OK",
+  "generated_at": "2026-12-19T01:51:25.805Z",
   "market_data": {
     "usd_idr": {
       "status": "live",
-      "source": "Frankfurter v2 (2026-12-19)",
+      "source": "Frankfurter v2 (2026-12-20)",
       "price_available": true
     },
     "aed_idr": {
       "status": "live",
-      "source": "Frankfurter v2 derived (2026-12-19)",
+      "source": "Frankfurter v2 derived (2026-12-20)",
       "price_available": true
     },
     "uae_gold_24k": {
@@ -19,8 +19,8 @@
       "price_available": true
     },
     "antam_gold_1g": {
-      "status": "stale",
-      "source": "Last known good: HargaEmas.com ANTAM listing",
+      "status": "live",
+      "source": "HargaEmas.com ANTAM listing",
       "price_available": true
     }
   },
@@ -73,10 +73,10 @@
       "message": "HTTP 403 https://www.logammulia.com/harga-emas-hari-ini"
     },
     {
-      "level": "warning",
+      "level": "info",
       "group": "ANTAM",
       "provider": "fetchAntamHargaEmasCom",
-      "message": "Unable to parse ANTAM 1g price"
+      "message": "success"
     }
   ]
 }
