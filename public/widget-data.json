@@ -2,8 +2,8 @@
   "schema_version": 4,
   "ok": true,
   "partial": false,
-  "updated": "2026-12-19T23:42:02.901Z",
-  "comparison_date": "2026-12-18",
+  "updated": "2026-12-20T02:24:34.772Z",
+  "comparison_date": "2026-12-19",
   "usd_idr": {
     "price": 18424,
     "previous": 18424,
@@ -40,8 +40,8 @@
   },
   "antam_gold_1g": {
     "price": 2458000,
-    "previous": 2473000,
-    "change_pct": -0.61,
+    "previous": 2458000,
+    "change_pct": 0,
     "unit": "IDR/1g",
     "source": "HargaEmas.com ANTAM listing",
     "status": "live",
