@@ -1,7 +1,7 @@
 {
   "symbol": "^JKSE",
   "name": "IHSG",
-  "status": "last_close",
+  "status": "last_known_good",
   "market_date": "2026-12-21",
   "close": 5186.76,
   "previous_close": 5191.5,
@@ -9,5 +9,7 @@
   "change_pct": -0.09,
   "source": "Yahoo Finance chart API",
   "updated_at": "2026-12-21T08:34:19.879Z",
-  "stale": false
+  "stale": true,
+  "checked_at": "2026-12-21T18:43:40.669Z",
+  "error": "Source returned older IHSG session 2026-12-18; stored session is 2026-12-21"
 }
