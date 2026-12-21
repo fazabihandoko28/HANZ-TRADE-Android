@@ -2,12 +2,12 @@
   "schema_version": 4,
   "ok": true,
   "partial": false,
-  "updated": "2026-12-21T07:36:35.261Z",
+  "updated": "2026-12-21T17:13:40.623Z",
   "comparison_date": "2026-12-20",
   "usd_idr": {
-    "price": 18422,
+    "price": 18410,
     "previous": 18424,
-    "change_pct": -0.01,
+    "change_pct": -0.08,
     "unit": "IDR",
     "source": "Frankfurter v2 (2026-12-21)",
     "status": "live",
@@ -16,9 +16,9 @@
     "provider_count": 1
   },
   "aed_idr": {
-    "price": 5016.2,
+    "price": 5012.93,
     "previous": 5016.75,
-    "change_pct": -0.01,
+    "change_pct": -0.08,
     "unit": "IDR",
     "source": "Frankfurter v2 derived (2026-12-21)",
     "status": "live",
@@ -28,8 +28,8 @@
   },
   "uae_gold_24k": {
     "price": 442.25,
-    "previous": 440.75,
-    "change_pct": 0.34,
+    "previous": 439.25,
+    "change_pct": 0.68,
     "unit": "AED/g",
     "source": "Gulf News / Dubai Gold & Jewellery Group retail",
     "status": "live",
@@ -92,7 +92,7 @@
       "level": "warning",
       "group": "ANTAM",
       "provider": "fetchAntamOfficial",
-      "message": "HTTP 403 https://www.logammulia.com/harga-emas-hari-ini"
+      "message": "HTTP 503 https://www.logammulia.com/harga-emas-hari-ini"
     },
     {
       "level": "info",
