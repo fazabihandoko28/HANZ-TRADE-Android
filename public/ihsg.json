@@ -3,11 +3,11 @@
   "name": "IHSG",
   "status": "last_close",
   "market_date": "2026-12-22",
-  "close": 5173.81,
+  "close": 5186.45,
   "previous_close": 5191.83,
-  "change": -18.02,
-  "change_pct": -0.35,
+  "change": -5.38,
+  "change_pct": -0.1,
   "source": "Yahoo Finance chart API",
-  "updated_at": "2026-12-22T08:36:42.391Z",
+  "updated_at": "2026-12-22T16:32:39.887Z",
   "stale": false
 }
