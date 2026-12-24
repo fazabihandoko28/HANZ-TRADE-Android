@@ -4,10 +4,10 @@
   "status": "last_close",
   "market_date": "2026-12-23",
   "close": 5189.21,
-  "previous_close": 5191.83,
-  "change": -2.62,
-  "change_pct": -0.05,
+  "previous_close": 5186.45,
+  "change": 2.76,
+  "change_pct": 0.05,
   "source": "Yahoo Finance chart API",
-  "updated_at": "2026-12-23T16:23:18.635Z",
+  "updated_at": "2026-12-24T08:28:33.442Z",
   "stale": false
 }
