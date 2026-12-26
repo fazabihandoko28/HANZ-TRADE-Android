@@ -2,12 +2,12 @@
   "schema_version": 4,
   "ok": true,
   "partial": false,
-  "updated": "2026-12-26T07:15:54.579Z",
+  "updated": "2026-12-26T14:21:57.027Z",
   "comparison_date": "2026-12-25",
   "usd_idr": {
-    "price": 18428,
+    "price": 18427,
     "previous": 18428,
-    "change_pct": 0,
+    "change_pct": -0.01,
     "unit": "IDR",
     "source": "Frankfurter v2 (2026-12-26)",
     "status": "live",
@@ -16,9 +16,9 @@
     "provider_count": 1
   },
   "aed_idr": {
-    "price": 5017.84,
+    "price": 5017.56,
     "previous": 5017.84,
-    "change_pct": 0,
+    "change_pct": -0.01,
     "unit": "IDR",
     "source": "Frankfurter v2 derived (2026-12-26)",
     "status": "live",
