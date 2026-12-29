@@ -1,13 +1,13 @@
 {
   "schema_version": 4,
   "ok": true,
-  "partial": true,
-  "updated": "2026-12-28T21:38:14.904Z",
-  "comparison_date": "2026-12-27",
+  "partial": false,
+  "updated": "2026-12-29T04:00:12.834Z",
+  "comparison_date": "2026-12-28",
   "usd_idr": {
-    "price": 18431,
-    "previous": 18426,
-    "change_pct": 0.03,
+    "price": 18432,
+    "previous": 18431,
+    "change_pct": 0.01,
     "unit": "IDR",
     "source": "Frankfurter v2 (2026-12-29)",
     "status": "live",
@@ -16,9 +16,9 @@
     "provider_count": 1
   },
   "aed_idr": {
-    "price": 5018.65,
-    "previous": 5017.29,
-    "change_pct": 0.03,
+    "price": 5018.92,
+    "previous": 5018.65,
+    "change_pct": 0.01,
     "unit": "IDR",
     "source": "Frankfurter v2 derived (2026-12-29)",
     "status": "live",
@@ -39,13 +39,13 @@
     "quote_type": "retail"
   },
   "antam_gold_1g": {
-    "price": 2442000,
+    "price": 2424000,
     "previous": 2442000,
-    "change_pct": 0,
+    "change_pct": -0.74,
     "unit": "IDR/1g",
-    "source": "Last known good: HargaEmas.com ANTAM listing",
-    "status": "stale",
-    "live": false,
+    "source": "HargaEmas.com ANTAM listing",
+    "status": "live",
+    "live": true,
     "verified": true,
     "provider_count": 1
   },
@@ -95,10 +95,10 @@
       "message": "HTTP 403 https://www.logammulia.com/harga-emas-hari-ini"
     },
     {
-      "level": "warning",
+      "level": "info",
       "group": "ANTAM",
       "provider": "fetchAntamHargaEmasCom",
-      "message": "Unable to parse ANTAM 1g price"
+      "message": "success"
     }
   ]
 }
