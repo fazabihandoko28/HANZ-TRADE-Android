@@ -2,12 +2,12 @@
   "schema_version": 4,
   "ok": true,
   "partial": false,
-  "updated": "2026-12-30T22:17:41.477Z",
-  "comparison_date": "2026-12-29",
+  "updated": "2026-12-31T02:53:36.445Z",
+  "comparison_date": "2026-12-30",
   "usd_idr": {
     "price": 18468,
-    "previous": 18448,
-    "change_pct": 0.11,
+    "previous": 18468,
+    "change_pct": 0,
     "unit": "IDR",
     "source": "Frankfurter v2 (2026-12-30)",
     "status": "live",
@@ -17,8 +17,8 @@
   },
   "aed_idr": {
     "price": 5028.73,
-    "previous": 5023.28,
-    "change_pct": 0.11,
+    "previous": 5028.73,
+    "change_pct": 0,
     "unit": "IDR",
     "source": "Frankfurter v2 derived (2026-12-30)",
     "status": "live",
@@ -27,9 +27,9 @@
     "provider_count": 1
   },
   "uae_gold_24k": {
-    "price": 426.75,
+    "price": 426.5,
     "previous": 426.75,
-    "change_pct": 0,
+    "change_pct": -0.06,
     "unit": "AED/g",
     "source": "Gulf News / Dubai Gold & Jewellery Group retail",
     "status": "live",
@@ -39,9 +39,9 @@
     "quote_type": "retail"
   },
   "antam_gold_1g": {
-    "price": 2414000,
-    "previous": 2424000,
-    "change_pct": -0.41,
+    "price": 2412000,
+    "previous": 2414000,
+    "change_pct": -0.08,
     "unit": "IDR/1g",
     "source": "HargaEmas.com ANTAM listing",
     "status": "live",
