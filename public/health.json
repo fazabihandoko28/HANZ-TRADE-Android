@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "overall": "OK",
-  "generated_at": "2027-01-01T03:47:02.491Z",
+  "generated_at": "2027-01-01T12:06:26.296Z",
   "market_data": {
     "usd_idr": {
       "status": "live",
